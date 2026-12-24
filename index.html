@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E5B4F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Life Planner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Life Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <nav class="rail" aria-label="Planner sections">
+    <a class="brand" href="#today">Life Planner</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navPanel">Menu</button>
+    <div class="nav-panel" id="navPanel">
+    <div class="acct" id="acctSlot" aria-label="Accounts"></div>
+    <ul class="nav">
+      <li><a href="#today" data-route="today">Today</a></li>
+      <li><a href="#schedule" data-route="schedule">Schedule</a></li>
+      <li><a href="#quizzes" data-route="quizzes">Quizzes</a></li>
+      <li><a href="#results" data-route="results">My results</a></li>
+      <li><a href="#plans" data-route="plans">Plans &amp; checklists</a></li>
+      <li class="nav-gap"><a href="#baby" data-route="baby">Pregnancy &amp; birth</a></li>
+      <li><a href="#kids" data-route="kids">Kids</a></li>
+      <li><a href="#parenting" data-route="parenting">Parenting styles</a></li>
+      <li><a href="#health" data-route="health">Health &amp; wellbeing</a></li>
+      <li class="nav-gap"><a href="#school" data-route="school">Homeschool</a></li>
+      <li><a href="#shopping" data-route="shopping">Shopping lists</a></li>
+      <li><a href="#library" data-route="library">Library</a></li>
+    </ul>
+    <div class="rail-foot">
+      <a href="#setup" data-route="setup">Our family</a>
+      <button type="button" class="linkish" id="printBtn">Print this page</button>
+    </div>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="quiz-engine.js"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
